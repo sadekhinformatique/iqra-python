@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radio Iqra BF - Direct</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    
+    <div class="player-container">
+        <div class="player-header">
+            <span class="live-indicator"><i class="fas fa-circle"></i> EN DIRECT</span>
+        </div>
+        
+        <div class="station-info">
+            <div class="logo-container">
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Radio Iqra BF Logo" class="station-logo">
+                <div class="visualizer-circle"></div>
+            </div>
+            <h1>Radio Iqra BF</h1>
+            <p>La voix de la sagesse</p>
+        </div>
+
+        <div class="controls">
+            <button id="play-pause-btn" class="play-btn">
+                <i class="fas fa-play"></i>
+            </button>
+            
+            <div class="volume-container">
+                <i class="fas fa-volume-up"></i>
+                <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.8">
+            </div>
+        </div>
+
+        <audio id="audio-player" preload="none">
+            <source src="https://radioiqrabf-1.ice.infomaniak.ch/radioiqrabf-96.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/player.js') }}"></script>
+</body>
+</html>
